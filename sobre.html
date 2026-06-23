@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sobre - AV Tech</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+
+  <link rel="icon" href="logo-avtech.jpeg">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      background: #050711;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 55px 55px;
+      z-index: -5;
+      mask-image: linear-gradient(to bottom, #000, transparent 85%);
+    }
+
+    .glow {
+      position: fixed;
+      width: 430px;
+      height: 430px;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: .35;
+      z-index: -4;
+    }
+
+    .one {
+      background: #00e5ff;
+      top: -130px;
+      left: -100px;
+    }
+
+    .two {
+      background: #7b3cff;
+      right: -130px;
+      top: 28%;
+    }
+
+    .three {
+      background: #00ff9d;
+      bottom: -150px;
+      left: 25%;
+    }
+
+    .navbar {
+      width: min(1180px, 92%);
+      margin: 18px auto 0;
+      padding: 14px 18px;
+      border-radius: 22px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(8,12,28,.78);
+      backdrop-filter: blur(18px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 14px;
+      z-index: 99;
+      box-shadow: 0 20px 60px rgba(0,0,0,.35);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: "Orbitron", sans-serif;
+      font-weight: 900;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      object-fit: cover;
+      box-shadow: 0 0 30px rgba(0,229,255,.45);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-links a {
+      padding: 10px 12px;
+      border-radius: 999px;
+      font-size: .88rem;
+      font-weight: 800;
+      color: rgba(255,255,255,.75);
+      transition: .25s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: rgba(255,255,255,.1);
+      color: #fff;
+    }
+
+    .nav-cta {
+      background: linear-gradient(135deg, #00e5ff, #00ff9d) !important;
+      color: #031016 !important;
+      box-shadow: 0 0 30px rgba(0,229,255,.35);
+    }
+
+    .menu-btn {
+      display: none;
+      border: none;
+      background: rgba(255,255,255,.1);
+      color: #fff;
+      padding: 8px 13px;
+      border-radius: 14px;
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+
+    .mobile-menu {
+      display: none;
+      width: min(1180px, 92%);
+      position: fixed;
+      top: 88px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 98;
+      padding: 14px;
+      border-radius: 20px;
+      background: rgba(8,12,28,.97);
+      border: 1px solid rgba(255,255,255,.12);
+    }
+
+    .mobile-menu.open {
+      display: grid;
+      gap: 8px;
+    }
+
+    .mobile-menu a {
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.06);
+      font-weight: 800;
+    }
+
+    .page-hero {
+      width: min(1180px, 92%);
+      margin: 80px auto 60px;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 45px;
+      align-items: center;
+      min-height: 560px;
+    }
+
+    .logo-hero {
+      width: 92px;
+      height: 92px;
+      border-radius: 26px;
+      object-fit: cover;
+      margin-bottom: 22px;
+      box-shadow: 0 0 45px rgba(0,229,255,.45);
+    }
+
+    .badge {
+      display: inline-flex;
+      padding: 10px 15px;
+      border-radius: 999px;
+      background: rgba(0,229,255,.12);
+      border: 1px solid rgba(0,229,255,.28);
+      color: #8df5ff;
+      font-size: .8rem;
+      font-weight: 900;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.7rem, 6vw, 5.7rem);
+      line-height: .98;
+      letter-spacing: -3px;
+      font-weight: 900;
+      margin-bottom: 22px;
+    }
+
+    .grad {
+      background: linear-gradient(135deg, #00e5ff, #00ff9d, #9b6bff);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .lead {
+      color: rgba(255,255,255,.72);
+      font-size: 1.12rem;
+      line-height: 1.75;
+      max-width: 650px;
+    }
+
+    .btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      padding: 15px 22px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.13);
+      font-weight: 900;
+      transition: .25s;
+      text-align: center;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      background: rgba(255,255,255,.14);
+    }
+
+    .primary {
+      background: linear-gradient(135deg, #00e5ff, #00ff9d);
+      color: #031016;
+      box-shadow: 0 0 35px rgba(0,229,255,.35);
+    }
+
+    .whats {
+      background: rgba(37,211,102,.15);
+      border-color: rgba(37,211,102,.35);
+      color: #8dffb5;
+    }
+
+    .about-card,
+    .mission-card,
+    .card,
+    .number-card,
+    .cta-box {
+      border: 1px solid rgba(255,255,255,.13);
+      background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.045));
+      box-shadow: 0 30px 90px rgba(0,0,0,.35);
+      backdrop-filter: blur(20px);
+    }
+
+    .about-card {
+      padding: 28px;
+      border-radius: 36px;
+    }
+
+    .about-window {
+      min-height: 430px;
+      border-radius: 28px;
+      background: radial-gradient(circle at top right, rgba(0,229,255,.22), transparent 34%), #080d1d;
+      border: 1px solid rgba(255,255,255,.12);
+      padding: 24px;
+    }
+
+    .window-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .dots {
+      display: flex;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.28);
+    }
+
+    .status {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(0,255,157,.13);
+      color: #8dffcd;
+      border: 1px solid rgba(0,255,157,.28);
+      font-size: .75rem;
+      font-weight: 900;
+    }
+
+    .about-line {
+      padding: 18px;
+      border-radius: 22px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.1);
+      margin-bottom: 15px;
+    }
+
+    .about-line strong {
+      display: block;
+      color: #8dffcd;
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+    }
+
+    section {
+      width: min(1180px, 92%);
+      margin: 80px auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(2.2rem, 5vw, 4.4rem);
+      letter-spacing: -2px;
+      margin-bottom: 12px;
+    }
+
+    .section-title p {
+      color: rgba(255,255,255,.65);
+      font-size: 1.05rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      padding: 28px;
+      min-height: 260px;
+      border-radius: 34px;
+      transition: .25s;
+    }
+
+    .card:hover,
+    .mission-card:hover,
+    .number-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(0,229,255,.35);
+      box-shadow: 0 30px 90px rgba(0,229,255,.12);
+    }
+
+    .icon {
+      width: 62px;
+      height: 62px;
+      border-radius: 22px;
+      display: grid;
+      place-items: center;
+      background: rgba(0,229,255,.12);
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+
+    .card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: rgba(255,255,255,.66);
+      line-height: 1.65;
+    }
+
+    .mission-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .mission-card {
+      padding: 32px;
+      border-radius: 34px;
+      transition: .25s;
+    }
+
+    .mission-card h3 {
+      font-size: 1.55rem;
+      margin-bottom: 12px;
+    }
+
+    .mission-card p {
+      color: rgba(255,255,255,.68);
+      line-height: 1.75;
+    }
+
+    .number-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .number-card {
+      padding: 28px;
+      border-radius: 30px;
+      text-align: center;
+      transition: .25s;
+    }
+
+    .number-card strong {
+      display: block;
+      font-size: 2rem;
+      color: #8dffcd;
+      margin-bottom: 8px;
+    }
+
+    .number-card span {
+      color: rgba(255,255,255,.68);
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .cta-box {
+      text-align: center;
+      padding: 48px;
+      border-radius: 36px;
+      background: linear-gradient(135deg, rgba(0,229,255,.14), rgba(0,255,157,.08), rgba(155,107,255,.12));
+    }
+
+    .whats-float {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #25d366, #00ff9d);
+      color: #03130a;
+      display: grid;
+      place-items: center;
+      font-size: 1.8rem;
+      font-weight: 900;
+      z-index: 100;
+      box-shadow: 0 0 35px rgba(37,211,102,.5);
+    }
+
+    .footer {
+      width: min(1180px, 92%);
+      margin: 70px auto 30px;
+      padding: 32px;
+      border-top: 1px solid rgba(255,255,255,.12);
+      color: rgba(255,255,255,.65);
+      text-align: center;
+    }
+
+    .footer .brand {
+      justify-content: center;
+      margin-bottom: 15px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 980px) {
+      .nav-links {
+        display: none;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .page-hero,
+      .mission-box {
+        grid-template-columns: 1fr;
+      }
+
+      .page-hero {
+        min-height: auto;
+        margin-top: 55px;
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .number-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      h1 {
+        letter-spacing: -2px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .navbar {
+        width: 94%;
+        border-radius: 18px;
+      }
+
+      .brand span {
+        font-size: .95rem;
+      }
+
+      .brand img {
+        width: 40px;
+        height: 40px;
+      }
+
+      .page-hero,
+      section {
+        width: 90%;
+      }
+
+      .page-hero {
+        margin-top: 45px;
+      }
+
+      h1 {
+        font-size: 2.7rem;
+        letter-spacing: -1.5px;
+      }
+
+      .lead {
+        font-size: 1rem;
+      }
+
+      .btns {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .about-card,
+      .mission-card,
+      .cta-box {
+        padding: 24px;
+      }
+
+      .about-window {
+        min-height: auto;
+        padding: 18px;
+      }
+
+      .grid,
+      .number-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title {
+        text-align: left;
+      }
+
+      .card {
+        min-height: auto;
+      }
+
+      .window-top {
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .whats-float {
+        width: 56px;
+        height: 56px;
+        right: 16px;
+        bottom: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="grid-bg"></div>
+  <div class="glow one"></div>
+  <div class="glow two"></div>
+  <div class="glow three"></div>
+
+  <header class="navbar">
+    <a class="brand" href="index.html">
+      <img src="logo-avtech.jpeg" alt="Logo AV Tech">
+      <span>AV TECH</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a class="active" href="sobre.html">Sobre</a>
+      <a href="servicos.html">Serviços</a>
+      <a href="ia.html">IA</a>
+      <a href="sistemas.html">Sistemas</a>
+      <a href="aplicativos.html">Apps</a>
+      <a href="treinamentos.html">Treinamentos</a>
+      <a href="portfolio.html">Portfólio</a>
+      <a href="diagnostico.html">Diagnóstico</a>
+      <a href="contato.html">Contato</a>
+      <a class="nav-cta" href="https://wa.me/556193985621" target="_blank">WhatsApp</a>
+    </nav>
+
+    <button class="menu-btn">☰</button>
+  </header>
+
+  <div class="mobile-menu">
+    <a href="index.html">Home</a>
+    <a href="sobre.html">Sobre</a>
+    <a href="servicos.html">Serviços</a>
+    <a href="ia.html">IA</a>
+    <a href="sistemas.html">Sistemas</a>
+    <a href="aplicativos.html">Apps</a>
+    <a href="treinamentos.html">Treinamentos</a>
+    <a href="portfolio.html">Portfólio</a>
+    <a href="diagnostico.html">Diagnóstico</a>
+    <a href="contato.html">Contato</a>
+    <a href="https://wa.me/556193985621" target="_blank">Falar no WhatsApp</a>
+  </div>
+
+  <main class="page-hero">
+    <div class="reveal">
+      <img class="logo-hero" src="logo-avtech.jpeg" alt="Logo AV Tech">
+
+      <div class="badge">Sobre a AV Tech</div>
+
+      <h1>
+        Tecnologia, estratégia e design para
+        <span class="grad">empresas modernas</span>
+      </h1>
+
+      <p class="lead">
+        A AV Tech transforma ideias em soluções digitais profissionais. Criamos sites, sistemas, aplicativos, automações, dashboards e soluções com inteligência artificial para negócios que querem crescer com presença, organização e inovação.
+      </p>
+
+      <div class="btns">
+        <a class="btn primary" href="diagnostico.html">Solicitar diagnóstico 🚀</a>
+        <a class="btn whats" href="https://wa.me/556193985621" target="_blank">Falar no WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="about-card reveal">
+      <div class="about-window">
+        <div class="window-top">
+          <div class="dots">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+          </div>
+
+          <span class="status">AV TECH ONLINE</span>
+        </div>
+
+        <div class="about-line">
+          <strong>AV Tech Digital Studio</strong>
+          <p class="lead" style="font-size:.95rem">Soluções digitais com visual premium e tecnologia moderna.</p>
+        </div>
+
+        <div class="about-line">
+          <strong>Design premium</strong>
+          <p class="lead" style="font-size:.95rem">Interfaces modernas, responsivas, elegantes e profissionais.</p>
+        </div>
+
+        <div class="about-line">
+          <strong>Tecnologia sob medida</strong>
+          <p class="lead" style="font-size:.95rem">Projetos criados conforme a necessidade de cada empresa.</p>
+        </div>
+
+        <div class="about-line">
+          <strong>Estratégia digital</strong>
+          <p class="lead" style="font-size:.95rem">Soluções pensadas para gerar clareza, presença e resultado.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <section>
+    <div class="section-title reveal">
+      <h2>Nossos <span class="grad">pilares</span></h2>
+      <p>O que guia cada solução criada pela AV Tech.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card reveal">
+        <div class="icon">🚀</div>
+        <h3>Visão de crescimento</h3>
+        <p>Criamos projetos preparados para evoluir junto com a empresa, com estrutura organizada e escalável.</p>
+      </div>
+
+      <div class="card reveal">
+        <div class="icon">🔒</div>
+        <h3>Confiança e segurança</h3>
+        <p>Priorizamos organização, clareza, boas práticas e cuidado com os dados em cada solução.</p>
+      </div>
+
+      <div class="card reveal">
+        <div class="icon">💎</div>
+        <h3>Design premium</h3>
+        <p>Desenvolvemos interfaces modernas, elegantes, responsivas e com aparência profissional.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="mission-box">
+      <div class="mission-card reveal">
+        <div class="badge">Missão</div>
+        <h3>Transformar ideias em soluções digitais reais</h3>
+        <p>
+          Nossa missão é ajudar empresas, profissionais e projetos a saírem do papel com tecnologia bonita, funcional e estratégica.
+        </p>
+      </div>
+
+      <div class="mission-card reveal">
+        <div class="badge">Visão</div>
+        <h3>Ser referência em soluções digitais acessíveis e premium</h3>
+        <p>
+          Queremos aproximar empresas da tecnologia, oferecendo soluções modernas com atendimento humano, clareza e foco em resultado.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="number-grid reveal">
+      <div class="number-card">
+        <strong>Sites</strong>
+        <span>Presença digital profissional</span>
+      </div>
+
+      <div class="number-card">
+        <strong>Sistemas</strong>
+        <span>Organização empresarial</span>
+      </div>
+
+      <div class="number-card">
+        <strong>Apps</strong>
+        <span>Experiência mobile moderna</span>
+      </div>
+
+      <div class="number-card">
+        <strong>IA</strong>
+        <span>Automação e produtividade</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="cta-box reveal">
+      <div class="badge">Vamos criar algo juntos?</div>
+
+      <h1 style="font-size:clamp(2.3rem,5vw,4.3rem)">
+        Sua empresa pode ter uma presença digital de alto nível
+      </h1>
+
+      <p class="lead" style="margin:0 auto">
+        Fale com a AV Tech e descubra qual solução combina melhor com seu momento.
+      </p>
+
+      <div class="btns" style="justify-content:center">
+        <a class="btn primary" href="diagnostico.html">Fazer diagnóstico</a>
+        <a class="btn whats" href="https://wa.me/556193985621" target="_blank">Chamar no WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <a class="whats-float" href="https://wa.me/556193985621" target="_blank">☘</a>
+
+  <footer class="footer">
+    <div class="brand">
+      <img src="logo-avtech.jpeg" alt="AV Tech">
+      <span>AV TECH</span>
+    </div>
+
+    <p>© 2026 AV Tech — Soluções inteligentes, resultados reais.</p>
+    <p>avtech.emp@gmail.com • (61) 9398-5621</p>
+  </footer>
+
+  <script>
+    const btn = document.querySelector(".menu-btn");
+    const menu = document.querySelector(".mobile-menu");
+
+    if (btn && menu) {
+      btn.addEventListener("click", () => {
+        menu.classList.toggle("open");
+        btn.textContent = menu.classList.contains("open") ? "×" : "☰";
+      });
+    }
+
+    document.querySelectorAll(".mobile-menu a").forEach(link => {
+      link.addEventListener("click", () => {
+        menu.classList.remove("open");
+        btn.textContent = "☰";
+      });
+    });
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+        }
+      });
+    }, { threshold: .12 });
+
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>

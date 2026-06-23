@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diagnóstico - AV Tech</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+
+  <link rel="icon" href="logo-avtech.jpeg">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      background: #050711;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 55px 55px;
+      z-index: -5;
+      mask-image: linear-gradient(to bottom, #000, transparent 85%);
+    }
+
+    .glow {
+      position: fixed;
+      width: 430px;
+      height: 430px;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: .35;
+      z-index: -4;
+    }
+
+    .one {
+      background: #00e5ff;
+      top: -130px;
+      left: -100px;
+    }
+
+    .two {
+      background: #7b3cff;
+      right: -130px;
+      top: 28%;
+    }
+
+    .three {
+      background: #00ff9d;
+      bottom: -150px;
+      left: 25%;
+    }
+
+    .navbar {
+      width: min(1180px, 92%);
+      margin: 18px auto 0;
+      padding: 14px 18px;
+      border-radius: 22px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(8,12,28,.78);
+      backdrop-filter: blur(18px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 14px;
+      z-index: 99;
+      box-shadow: 0 20px 60px rgba(0,0,0,.35);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: "Orbitron", sans-serif;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      object-fit: cover;
+      box-shadow: 0 0 30px rgba(0,229,255,.45);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-links a {
+      padding: 10px 12px;
+      border-radius: 999px;
+      font-size: .88rem;
+      font-weight: 800;
+      color: rgba(255,255,255,.75);
+      transition: .25s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: rgba(255,255,255,.1);
+      color: #fff;
+    }
+
+    .nav-cta {
+      background: linear-gradient(135deg, #00e5ff, #00ff9d) !important;
+      color: #031016 !important;
+      box-shadow: 0 0 30px rgba(0,229,255,.35);
+    }
+
+    .menu-btn {
+      display: none;
+      border: none;
+      background: rgba(255,255,255,.1);
+      color: #fff;
+      padding: 8px 13px;
+      border-radius: 14px;
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+
+    .mobile-menu {
+      display: none;
+      width: min(1180px, 92%);
+      position: fixed;
+      top: 88px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 98;
+      padding: 14px;
+      border-radius: 20px;
+      background: rgba(8,12,28,.97);
+      border: 1px solid rgba(255,255,255,.12);
+    }
+
+    .mobile-menu.open {
+      display: grid;
+      gap: 8px;
+    }
+
+    .mobile-menu a {
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.06);
+      font-weight: 800;
+    }
+
+    .page-hero {
+      width: min(1180px, 92%);
+      margin: 80px auto 50px;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 45px;
+      align-items: center;
+    }
+
+    .logo-hero {
+      width: 92px;
+      height: 92px;
+      border-radius: 26px;
+      object-fit: cover;
+      margin-bottom: 22px;
+      box-shadow: 0 0 45px rgba(0,229,255,.45);
+    }
+
+    .badge {
+      display: inline-flex;
+      padding: 10px 15px;
+      border-radius: 999px;
+      background: rgba(0,229,255,.12);
+      border: 1px solid rgba(0,229,255,.28);
+      color: #8df5ff;
+      font-size: .8rem;
+      font-weight: 900;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.7rem, 6vw, 5.6rem);
+      line-height: .98;
+      letter-spacing: -3px;
+      font-weight: 900;
+      margin-bottom: 22px;
+    }
+
+    .grad {
+      background: linear-gradient(135deg, #00e5ff, #00ff9d, #9b6bff);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .lead {
+      color: rgba(255,255,255,.72);
+      font-size: 1.12rem;
+      line-height: 1.75;
+      max-width: 650px;
+    }
+
+    .btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      padding: 15px 22px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.13);
+      font-weight: 900;
+      transition: .25s;
+      text-align: center;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      background: rgba(255,255,255,.14);
+    }
+
+    .primary {
+      background: linear-gradient(135deg, #00e5ff, #00ff9d);
+      color: #031016;
+      box-shadow: 0 0 35px rgba(0,229,255,.35);
+    }
+
+    .whats {
+      background: rgba(37,211,102,.15);
+      border-color: rgba(37,211,102,.35);
+      color: #8dffb5;
+    }
+
+    .audit-card {
+      padding: 30px;
+      border-radius: 36px;
+      background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.045));
+      border: 1px solid rgba(255,255,255,.13);
+      box-shadow: 0 30px 90px rgba(0,0,0,.35);
+      backdrop-filter: blur(20px);
+    }
+
+    .audit-item {
+      display: flex;
+      gap: 16px;
+      padding: 18px;
+      border-radius: 24px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.1);
+      margin-bottom: 14px;
+    }
+
+    .audit-icon {
+      width: 54px;
+      height: 54px;
+      min-width: 54px;
+      border-radius: 18px;
+      background: rgba(0,229,255,.13);
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+    }
+
+    .audit-item h3 {
+      font-size: 1.05rem;
+      margin-bottom: 5px;
+    }
+
+    .audit-item p {
+      color: rgba(255,255,255,.63);
+      line-height: 1.55;
+      font-weight: 600;
+    }
+
+    section {
+      width: min(1180px, 92%);
+      margin: 70px auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(2.2rem, 5vw, 4.2rem);
+      letter-spacing: -2px;
+      margin-bottom: 12px;
+    }
+
+    .section-title p {
+      color: rgba(255,255,255,.65);
+      font-size: 1.05rem;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .step {
+      padding: 28px;
+      min-height: 230px;
+      border-radius: 34px;
+      background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.045));
+      border: 1px solid rgba(255,255,255,.13);
+      box-shadow: 0 30px 90px rgba(0,0,0,.35);
+      transition: .25s;
+    }
+
+    .step:hover {
+      transform: translateY(-8px);
+      border-color: rgba(0,229,255,.35);
+    }
+
+    .step-number {
+      width: 58px;
+      height: 58px;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, #00e5ff, #00ff9d);
+      color: #031016;
+      font-weight: 900;
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+    }
+
+    .step h3 {
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+    }
+
+    .step p {
+      color: rgba(255,255,255,.66);
+      line-height: 1.65;
+    }
+
+    .form-section {
+      margin-top: 80px;
+    }
+
+    .form-frame {
+      position: relative;
+      padding: 18px;
+      border-radius: 36px;
+      background: linear-gradient(135deg, rgba(0,229,255,.16), rgba(0,255,157,.08), rgba(155,107,255,.12));
+      border: 1px solid rgba(255,255,255,.14);
+      box-shadow: 0 35px 100px rgba(0,0,0,.38);
+      overflow: hidden;
+    }
+
+    .form-frame::before {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      background: radial-gradient(circle at top left, rgba(0,229,255,.28), transparent 35%);
+      pointer-events: none;
+    }
+
+    .form-frame iframe {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 900px;
+      border: none;
+      border-radius: 26px;
+      background: #fff;
+    }
+
+    .cta-box {
+      text-align: center;
+      padding: 46px;
+      border-radius: 36px;
+      background: linear-gradient(135deg, rgba(0,229,255,.14), rgba(0,255,157,.08), rgba(155,107,255,.12));
+      border: 1px solid rgba(255,255,255,.13);
+    }
+
+    .whats-float {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #25d366, #00ff9d);
+      color: #03130a;
+      display: grid;
+      place-items: center;
+      font-size: 1.8rem;
+      font-weight: 900;
+      z-index: 100;
+      box-shadow: 0 0 35px rgba(37,211,102,.5);
+    }
+
+    .footer {
+      width: min(1180px, 92%);
+      margin: 70px auto 30px;
+      padding: 32px;
+      border-top: 1px solid rgba(255,255,255,.12);
+      color: rgba(255,255,255,.65);
+      text-align: center;
+    }
+
+    .footer .brand {
+      justify-content: center;
+      margin-bottom: 15px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      animation: reveal .8s forwards;
+    }
+
+    @keyframes reveal {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 980px) {
+      .nav-links {
+        display: none;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .page-hero {
+        grid-template-columns: 1fr;
+        margin-top: 55px;
+      }
+
+      .steps {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      h1 {
+        letter-spacing: -2px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .navbar {
+        width: 94%;
+        border-radius: 18px;
+      }
+
+      .brand span {
+        font-size: .95rem;
+      }
+
+      .brand img {
+        width: 40px;
+        height: 40px;
+      }
+
+      .page-hero,
+      section {
+        width: 90%;
+      }
+
+      .page-hero {
+        margin-top: 45px;
+      }
+
+      h1 {
+        font-size: 2.7rem;
+        letter-spacing: -1.5px;
+      }
+
+      .lead {
+        font-size: 1rem;
+      }
+
+      .btns {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title {
+        text-align: left;
+      }
+
+      .audit-card,
+      .cta-box {
+        padding: 24px;
+      }
+
+      .audit-item {
+        align-items: flex-start;
+      }
+
+      .form-frame {
+        padding: 10px;
+        border-radius: 26px;
+      }
+
+      .form-frame iframe {
+        height: 850px;
+        border-radius: 20px;
+      }
+
+      .whats-float {
+        width: 56px;
+        height: 56px;
+        right: 16px;
+        bottom: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="grid-bg"></div>
+  <div class="glow one"></div>
+  <div class="glow two"></div>
+  <div class="glow three"></div>
+
+  <header class="navbar">
+    <a class="brand" href="index.html">
+      <img src="logo-avtech.jpeg" alt="Logo AV Tech">
+      <span>AV TECH</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="sobre.html">Sobre</a>
+      <a href="servicos.html">Serviços</a>
+      <a href="ia.html">IA</a>
+      <a href="sistemas.html">Sistemas</a>
+      <a href="aplicativos.html">Apps</a>
+      <a href="treinamentos.html">Treinamentos</a>
+      <a href="portfolio.html">Portfólio</a>
+      <a class="active" href="diagnostico.html">Diagnóstico</a>
+      <a href="contato.html">Contato</a>
+      <a class="nav-cta" href="https://wa.me/556193985621" target="_blank">WhatsApp</a>
+    </nav>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="sobre.html">Sobre</a>
+    <a href="servicos.html">Serviços</a>
+    <a href="ia.html">IA</a>
+    <a href="sistemas.html">Sistemas</a>
+    <a href="aplicativos.html">Apps</a>
+    <a href="treinamentos.html">Treinamentos</a>
+    <a href="portfolio.html">Portfólio</a>
+    <a href="diagnostico.html">Diagnóstico</a>
+    <a href="contato.html">Contato</a>
+    <a href="https://wa.me/556193985621" target="_blank">Falar no WhatsApp</a>
+  </div>
+
+  <main class="page-hero">
+    <div class="reveal">
+      <img class="logo-hero" src="logo-avtech.jpeg" alt="Logo AV Tech">
+
+      <div class="badge">AV Tech Audit</div>
+
+      <h1>
+        Diagnóstico digital para
+        <span class="grad">evoluir sua empresa</span>
+      </h1>
+
+      <p class="lead">
+        Responda algumas perguntas estratégicas e ajude a AV Tech entender o momento da sua empresa. Com isso, conseguimos indicar soluções como site, sistema, aplicativo, automação, dashboard ou inteligência artificial.
+      </p>
+
+      <div class="btns">
+        <a class="btn primary" href="#formulario">Começar diagnóstico 🚀</a>
+        <a class="btn whats" href="https://wa.me/556193985621" target="_blank">Falar no WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="audit-card reveal">
+      <div class="audit-item">
+        <div class="audit-icon">🔎</div>
+        <div>
+          <h3>Análise do cenário atual</h3>
+          <p>Entendemos sua presença digital, processos, atendimento e oportunidades de melhoria.</p>
+        </div>
+      </div>
+
+      <div class="audit-item">
+        <div class="audit-icon">⚙️</div>
+        <div>
+          <h3>Mapeamento de soluções</h3>
+          <p>Identificamos quais tecnologias fazem mais sentido para o seu negócio.</p>
+        </div>
+      </div>
+
+      <div class="audit-item">
+        <div class="audit-icon">🚀</div>
+        <div>
+          <h3>Plano de ação inicial</h3>
+          <p>Você recebe uma visão mais clara do que pode ser feito para crescer com tecnologia.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <section>
+    <div class="section-title reveal">
+      <h2>Como funciona?</h2>
+      <p>Um processo simples para entender seu negócio e propor uma solução personalizada.</p>
+    </div>
+
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-number">1</div>
+        <h3>Você responde</h3>
+        <p>Preencha o formulário com informações básicas sobre sua empresa, desafios e objetivos.</p>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-number">2</div>
+        <h3>A AV Tech analisa</h3>
+        <p>Organizamos os dados e entendemos quais soluções digitais podem gerar mais resultado.</p>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-number">3</div>
+        <h3>Você recebe direção</h3>
+        <p>Entramos em contato com uma proposta, sugestão de melhoria ou caminho estratégico.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="form-section" id="formulario">
+    <div class="section-title reveal">
+      <h2>Preencha seu <span class="grad">diagnóstico</span></h2>
+      <p>As informações enviadas ajudam a criar uma proposta mais alinhada com sua necessidade.</p>
+    </div>
+
+    <div class="form-frame reveal">
+      <iframe 
+        src="https://docs.google.com/forms/d/e/1FAIpQLSeypMYkFEtUWC2AxKr_Etk7pUlWTU3rvSU285v6Kj40WKBJ6g/viewform?embedded=true"
+        marginheight="0"
+        marginwidth="0">
+        Carregando formulário…
+      </iframe>
+    </div>
+  </section>
+
+  <section>
+    <div class="cta-box reveal">
+      <div class="badge">Prefere conversar?</div>
+
+      <h1 style="font-size:clamp(2.3rem,5vw,4.3rem)">
+        Também podemos alinhar tudo pelo WhatsApp
+      </h1>
+
+      <p class="lead" style="margin:0 auto">
+        Fale com a AV Tech e explique sua ideia, dificuldade ou projeto. Vamos te ajudar a encontrar o melhor caminho digital.
+      </p>
+
+      <div class="btns" style="justify-content:center">
+        <a class="btn primary" href="https://wa.me/556193985621" target="_blank">Chamar no WhatsApp</a>
+        <a class="btn" href="contato.html">Ir para contato</a>
+      </div>
+    </div>
+  </section>
+
+  <a class="whats-float" href="https://wa.me/556193985621" target="_blank">☘</a>
+
+  <footer class="footer">
+    <div class="brand">
+      <img src="logo-avtech.jpeg" alt="AV Tech">
+      <span>AV TECH</span>
+    </div>
+
+    <p>© 2026 AV Tech — Soluções inteligentes, resultados reais.</p>
+    <p>avtech.emp@gmail.com • (61) 9398-5621</p>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("mobileMenu").classList.toggle("open");
+    }
+
+    document.querySelectorAll(".mobile-menu a").forEach(link => {
+      link.addEventListener("click", () => {
+        document.getElementById("mobileMenu").classList.remove("open");
+      });
+    });
+  </script>
+
+</body>
+</html>

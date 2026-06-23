@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contato - AV Tech</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+
+  <link rel="icon" href="logo-avtech.jpeg">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      background: #050711;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 55px 55px;
+      z-index: -5;
+      mask-image: linear-gradient(to bottom, #000, transparent 85%);
+    }
+
+    .glow {
+      position: fixed;
+      width: 430px;
+      height: 430px;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: .35;
+      z-index: -4;
+    }
+
+    .one {
+      background: #00e5ff;
+      top: -130px;
+      left: -100px;
+    }
+
+    .two {
+      background: #7b3cff;
+      right: -130px;
+      top: 28%;
+    }
+
+    .three {
+      background: #00ff9d;
+      bottom: -150px;
+      left: 25%;
+    }
+
+    .navbar {
+      width: min(1180px, 92%);
+      margin: 18px auto 0;
+      padding: 14px 18px;
+      border-radius: 22px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(8,12,28,.78);
+      backdrop-filter: blur(18px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 14px;
+      z-index: 99;
+      box-shadow: 0 20px 60px rgba(0,0,0,.35);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: "Orbitron", sans-serif;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      object-fit: cover;
+      box-shadow: 0 0 30px rgba(0,229,255,.45);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-links a {
+      padding: 10px 12px;
+      border-radius: 999px;
+      font-size: .88rem;
+      font-weight: 800;
+      color: rgba(255,255,255,.75);
+      transition: .25s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: rgba(255,255,255,.1);
+      color: #fff;
+    }
+
+    .nav-cta {
+      background: linear-gradient(135deg, #00e5ff, #00ff9d) !important;
+      color: #031016 !important;
+      box-shadow: 0 0 30px rgba(0,229,255,.35);
+    }
+
+    .menu-btn {
+      display: none;
+      border: none;
+      background: rgba(255,255,255,.1);
+      color: #fff;
+      padding: 8px 13px;
+      border-radius: 14px;
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+
+    .mobile-menu {
+      display: none;
+      width: min(1180px, 92%);
+      position: fixed;
+      top: 88px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 98;
+      padding: 14px;
+      border-radius: 20px;
+      background: rgba(8,12,28,.97);
+      border: 1px solid rgba(255,255,255,.12);
+    }
+
+    .mobile-menu.open {
+      display: grid;
+      gap: 8px;
+    }
+
+    .mobile-menu a {
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.06);
+      font-weight: 800;
+    }
+
+    .page-hero {
+      width: min(1180px, 92%);
+      margin: 80px auto 60px;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 45px;
+      align-items: center;
+    }
+
+    .logo-hero {
+      width: 92px;
+      height: 92px;
+      border-radius: 26px;
+      object-fit: cover;
+      margin-bottom: 22px;
+      box-shadow: 0 0 45px rgba(0,229,255,.45);
+    }
+
+    .badge {
+      display: inline-flex;
+      padding: 10px 15px;
+      border-radius: 999px;
+      background: rgba(0,229,255,.12);
+      border: 1px solid rgba(0,229,255,.28);
+      color: #8df5ff;
+      font-size: .8rem;
+      font-weight: 900;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.7rem, 6vw, 5.8rem);
+      line-height: .98;
+      letter-spacing: -3px;
+      font-weight: 900;
+      margin-bottom: 22px;
+    }
+
+    .grad {
+      background: linear-gradient(135deg, #00e5ff, #00ff9d, #9b6bff);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .lead {
+      color: rgba(255,255,255,.72);
+      font-size: 1.12rem;
+      line-height: 1.75;
+      max-width: 650px;
+    }
+
+    .btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      padding: 15px 22px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.13);
+      font-weight: 900;
+      transition: .25s;
+      text-align: center;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      background: rgba(255,255,255,.14);
+    }
+
+    .primary {
+      background: linear-gradient(135deg, #00e5ff, #00ff9d);
+      color: #031016;
+      box-shadow: 0 0 35px rgba(0,229,255,.35);
+    }
+
+    .whats {
+      background: rgba(37,211,102,.15);
+      border-color: rgba(37,211,102,.35);
+      color: #8dffb5;
+    }
+
+    .contact-panel {
+      padding: 30px;
+      border-radius: 36px;
+      background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.045));
+      border: 1px solid rgba(255,255,255,.13);
+      backdrop-filter: blur(20px);
+      box-shadow: 0 30px 90px rgba(0,0,0,.35);
+    }
+
+    .contact-card {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      padding: 18px;
+      border-radius: 24px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.1);
+      margin-bottom: 14px;
+      transition: .25s;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(0,229,255,.35);
+    }
+
+    .contact-icon {
+      width: 56px;
+      height: 56px;
+      min-width: 56px;
+      border-radius: 20px;
+      display: grid;
+      place-items: center;
+      background: rgba(0,229,255,.13);
+      font-size: 1.6rem;
+    }
+
+    .contact-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 4px;
+    }
+
+    .contact-card p {
+      color: rgba(255,255,255,.65);
+      font-weight: 700;
+    }
+
+    section {
+      width: min(1180px, 92%);
+      margin: 80px auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(2.3rem, 5vw, 4.4rem);
+      letter-spacing: -2px;
+      margin-bottom: 12px;
+    }
+
+    .section-title p {
+      color: rgba(255,255,255,.65);
+      font-size: 1.05rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card {
+      padding: 28px;
+      min-height: 230px;
+      border-radius: 34px;
+      background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.045));
+      border: 1px solid rgba(255,255,255,.13);
+      box-shadow: 0 30px 90px rgba(0,0,0,.35);
+      transition: .25s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(0,229,255,.35);
+    }
+
+    .icon {
+      width: 62px;
+      height: 62px;
+      border-radius: 22px;
+      display: grid;
+      place-items: center;
+      background: rgba(0,229,255,.12);
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+
+    .card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: rgba(255,255,255,.66);
+      line-height: 1.65;
+    }
+
+    .form-box {
+      padding: 36px;
+      border-radius: 36px;
+      background: linear-gradient(135deg, rgba(0,229,255,.12), rgba(0,255,157,.08), rgba(155,107,255,.12));
+      border: 1px solid rgba(255,255,255,.13);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .form-card {
+      display: grid;
+      gap: 14px;
+    }
+
+    .form-card input,
+    .form-card textarea,
+    .form-card select {
+      width: 100%;
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(5,7,17,.65);
+      color: #fff;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .form-card textarea {
+      min-height: 130px;
+      resize: none;
+    }
+
+    .form-card input::placeholder,
+    .form-card textarea::placeholder {
+      color: rgba(255,255,255,.45);
+    }
+
+    .whats-float {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #25d366, #00ff9d);
+      color: #03130a;
+      display: grid;
+      place-items: center;
+      font-size: 1.8rem;
+      font-weight: 900;
+      z-index: 100;
+      box-shadow: 0 0 35px rgba(37,211,102,.5);
+    }
+
+    .footer {
+      width: min(1180px, 92%);
+      margin: 70px auto 30px;
+      padding: 32px;
+      border-top: 1px solid rgba(255,255,255,.12);
+      color: rgba(255,255,255,.65);
+      text-align: center;
+    }
+
+    .footer .brand {
+      justify-content: center;
+      margin-bottom: 15px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      animation: reveal .8s forwards;
+    }
+
+    @keyframes reveal {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 980px) {
+      .nav-links {
+        display: none;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .page-hero,
+      .form-box {
+        grid-template-columns: 1fr;
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      h1 {
+        letter-spacing: -2px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .navbar {
+        width: 94%;
+        border-radius: 18px;
+      }
+
+      .brand span {
+        font-size: .95rem;
+      }
+
+      .brand img {
+        width: 40px;
+        height: 40px;
+      }
+
+      .page-hero {
+        width: 90%;
+        margin-top: 45px;
+      }
+
+      h1 {
+        font-size: 2.75rem;
+        letter-spacing: -1.5px;
+      }
+
+      .lead {
+        font-size: 1rem;
+      }
+
+      .btns {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+      }
+
+      section {
+        width: 90%;
+        margin: 60px auto;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title {
+        text-align: left;
+      }
+
+      .contact-panel,
+      .form-box {
+        padding: 24px;
+      }
+
+      .contact-card {
+        align-items: flex-start;
+      }
+
+      .whats-float {
+        width: 56px;
+        height: 56px;
+        right: 16px;
+        bottom: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="grid-bg"></div>
+  <div class="glow one"></div>
+  <div class="glow two"></div>
+  <div class="glow three"></div>
+
+  <header class="navbar">
+    <a class="brand" href="index.html">
+      <img src="logo-avtech.jpeg" alt="Logo AV Tech">
+      <span>AV TECH</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="sobre.html">Sobre</a>
+      <a href="servicos.html">Serviços</a>
+      <a href="ia.html">IA</a>
+      <a href="sistemas.html">Sistemas</a>
+      <a href="aplicativos.html">Apps</a>
+      <a href="treinamentos.html">Treinamentos</a>
+      <a href="portfolio.html">Portfólio</a>
+      <a href="diagnostico.html">Diagnóstico</a>
+      <a class="active" href="contato.html">Contato</a>
+      <a class="nav-cta" href="https://wa.me/556193985621" target="_blank">WhatsApp</a>
+    </nav>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="sobre.html">Sobre</a>
+    <a href="servicos.html">Serviços</a>
+    <a href="ia.html">IA</a>
+    <a href="sistemas.html">Sistemas</a>
+    <a href="aplicativos.html">Apps</a>
+    <a href="treinamentos.html">Treinamentos</a>
+    <a href="portfolio.html">Portfólio</a>
+    <a href="diagnostico.html">Diagnóstico</a>
+    <a href="contato.html">Contato</a>
+    <a href="https://wa.me/556193985621" target="_blank">Falar no WhatsApp</a>
+  </div>
+
+  <main class="page-hero">
+    <div class="reveal">
+      <img class="logo-hero" src="logo-avtech.jpeg" alt="Logo AV Tech">
+
+      <div class="badge">Contato Comercial</div>
+
+      <h1>
+        Fale com a
+        <span class="grad">AV Tech</span>
+      </h1>
+
+      <p class="lead">
+        Solicite orçamento, diagnóstico gratuito ou uma conversa para transformar sua ideia em site, sistema, aplicativo ou solução com inteligência artificial.
+      </p>
+
+      <div class="btns">
+        <a class="btn primary" href="diagnostico.html">Solicitar diagnóstico 🚀</a>
+        <a class="btn whats" href="https://wa.me/556193985621" target="_blank">Chamar no WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="contact-panel reveal">
+      <a class="contact-card" href="https://wa.me/556193985621" target="_blank">
+        <div class="contact-icon">📱</div>
+        <div>
+          <h3>WhatsApp</h3>
+          <p>(61) 9398-5621</p>
+        </div>
+      </a>
+
+      <a class="contact-card" href="mailto:avtech.emp@gmail.com">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <h3>E-mail</h3>
+          <p>avtech.emp@gmail.com</p>
+        </div>
+      </a>
+
+      <div class="contact-card">
+        <div class="contact-icon">⚡</div>
+        <div>
+          <h3>Atendimento rápido</h3>
+          <p>Retorno para novos projetos e propostas comerciais.</p>
+        </div>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-icon">💻</div>
+        <div>
+          <h3>Serviços</h3>
+          <p>Sites, sistemas, aplicativos, IA, dashboards e treinamentos.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <section>
+    <div class="section-title reveal">
+      <h2>Como podemos te ajudar?</h2>
+      <p>Escolha o tipo de solução ideal para o seu momento.</p>
+    </div>
+
+    <div class="grid">
+      <a href="servicos.html" class="card reveal">
+        <div class="icon">🌐</div>
+        <h3>Quero um site</h3>
+        <p>Landing page, site institucional, portfólio profissional ou página para captar clientes.</p>
+      </a>
+
+      <a href="sistemas.html" class="card reveal">
+        <div class="icon">💻</div>
+        <h3>Quero um sistema</h3>
+        <p>Sistema personalizado para organizar clientes, vendas, financeiro, estoque e processos.</p>
+      </a>
+
+      <a href="aplicativos.html" class="card reveal">
+        <div class="icon">📱</div>
+        <h3>Quero um aplicativo</h3>
+        <p>Aplicativos para Android, iOS e Web App com painel, login, banco em nuvem e notificações.</p>
+      </a>
+
+      <a href="ia.html" class="card reveal">
+        <div class="icon">🤖</div>
+        <h3>Quero usar IA</h3>
+        <p>Automação, atendimento inteligente, assistentes virtuais, mensagens e relatórios automáticos.</p>
+      </a>
+
+      <a href="portfolio.html" class="card reveal">
+        <div class="icon">📊</div>
+        <h3>Quero um dashboard</h3>
+        <p>Painéis visuais para acompanhar resultados, vendas, métricas e indicadores importantes.</p>
+      </a>
+
+      <a href="treinamentos.html" class="card reveal">
+        <div class="icon">🎓</div>
+        <h3>Quero treinamento</h3>
+        <p>Aulas e capacitações em tecnologia, IA, informática, produtividade e ferramentas digitais.</p>
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <div class="form-box reveal">
+      <div>
+        <div class="badge">Mensagem rápida</div>
+
+        <h1 style="font-size:clamp(2.3rem,5vw,4.3rem)">
+          Envie sua ideia pelo WhatsApp
+        </h1>
+
+        <p class="lead">
+          Preencha os campos abaixo e clique em enviar. A mensagem será montada automaticamente para o WhatsApp da AV Tech.
+        </p>
+      </div>
+
+      <form class="form-card" onsubmit="sendWhats(event)">
+        <input id="nome" type="text" placeholder="Seu nome" required>
+        <input id="empresa" type="text" placeholder="Nome da empresa ou projeto">
+        
+        <select id="servico" required>
+          <option value="">Qual serviço você procura?</option>
+          <option>Site profissional</option>
+          <option>Sistema empresarial</option>
+          <option>Aplicativo mobile</option>
+          <option>Inteligência Artificial</option>
+          <option>Dashboard</option>
+          <option>Treinamento</option>
+        </select>
+
+        <textarea id="mensagem" placeholder="Conte um pouco sobre sua ideia..." required></textarea>
+
+        <button class="btn primary" type="submit">Enviar pelo WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <a class="whats-float" href="https://wa.me/556193985621" target="_blank">☘</a>
+
+  <footer class="footer">
+    <div class="brand">
+      <img src="logo-avtech.jpeg" alt="AV Tech">
+      <span>AV TECH</span>
+    </div>
+
+    <p>© 2026 AV Tech — Soluções inteligentes, resultados reais.</p>
+    <p>avtech.emp@gmail.com • (61) 9398-5621</p>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("mobileMenu").classList.toggle("open");
+    }
+
+    document.querySelectorAll(".mobile-menu a").forEach(link => {
+      link.addEventListener("click", () => {
+        document.getElementById("mobileMenu").classList.remove("open");
+      });
+    });
+
+    function sendWhats(event) {
+      event.preventDefault();
+
+      const nome = document.getElementById("nome").value;
+      const empresa = document.getElementById("empresa").value;
+      const servico = document.getElementById("servico").value;
+      const mensagem = document.getElementById("mensagem").value;
+
+      const texto = `Olá, AV Tech! Meu nome é ${nome}.%0A%0AEmpresa/Projeto: ${empresa || "Não informado"}.%0AServiço desejado: ${servico}.%0A%0AMensagem: ${mensagem}`;
+
+      window.open(`https://wa.me/556193985621?text=${texto}`, "_blank");
+    }
+  </script>
+
+</body>
+</html>

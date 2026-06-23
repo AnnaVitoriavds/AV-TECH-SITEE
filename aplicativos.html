@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aplicativos - AV Tech</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+
+  <link rel="icon" href="logo-avtech.jpeg">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      background: #050711;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 55px 55px;
+      z-index: -5;
+      mask-image: linear-gradient(to bottom, #000, transparent 85%);
+    }
+
+    .glow {
+      position: fixed;
+      width: 430px;
+      height: 430px;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: .35;
+      z-index: -4;
+    }
+
+    .one {
+      background: #00e5ff;
+      top: -130px;
+      left: -100px;
+    }
+
+    .two {
+      background: #7b3cff;
+      right: -130px;
+      top: 28%;
+    }
+
+    .three {
+      background: #00ff9d;
+      bottom: -150px;
+      left: 25%;
+    }
+
+    .navbar {
+      width: min(1180px, 92%);
+      margin: 18px auto 0;
+      padding: 14px 18px;
+      border-radius: 22px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(8,12,28,.78);
+      backdrop-filter: blur(18px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 14px;
+      z-index: 99;
+      box-shadow: 0 20px 60px rgba(0,0,0,.35);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: "Orbitron", sans-serif;
+      font-weight: 900;
+      letter-spacing: 1px;
+    }
+
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      object-fit: cover;
+      box-shadow: 0 0 30px rgba(0,229,255,.45);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-links a {
+      padding: 10px 12px;
+      border-radius: 999px;
+      font-size: .88rem;
+      font-weight: 800;
+      color: rgba(255,255,255,.75);
+      transition: .25s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: rgba(255,255,255,.1);
+      color: #fff;
+    }
+
+    .nav-cta {
+      background: linear-gradient(135deg, #00e5ff, #00ff9d) !important;
+      color: #031016 !important;
+      box-shadow: 0 0 30px rgba(0,229,255,.35);
+    }
+
+    .menu-btn {
+      display: none;
+      border: none;
+      background: rgba(255,255,255,.1);
+      color: #fff;
+      padding: 8px 13px;
+      border-radius: 14px;
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+
+    .mobile-menu {
+      display: none;
+      width: min(1180px, 92%);
+      position: fixed;
+      top: 88px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 98;
+      padding: 14px;
+      border-radius: 20px;
+      background: rgba(8,12,28,.97);
+      border: 1px solid rgba(255,255,255,.12);
+    }
+
+    .mobile-menu.open {
+      display: grid;
+      gap: 8px;
+    }
+
+    .mobile-menu a {
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.06);
+      font-weight: 800;
+    }
+
+    .page-hero {
+      width: min(1180px, 92%);
+      margin: 80px auto 60px;
+      min-height: 520px;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 45px;
+      align-items: center;
+    }
+
+    .logo-hero {
+      width: 92px;
+      height: 92px;
+      border-radius: 26px;
+      object-fit: cover;
+      margin-bottom: 22px;
+      box-shadow: 0 0 45px rgba(0,229,255,.45);
+    }
+
+    .badge {
+      display: inline-flex;
+      padding: 10px 15px;
+      border-radius: 999px;
+      background: rgba(0,229,255,.12);
+      border: 1px solid rgba(0,229,255,.28);
+      color: #8df5ff;
+      font-size: .8rem;
+      font-weight: 900;
+      letter-spacing: .8px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.7rem, 6vw, 5.8rem);
+      line-height: .98;
+      letter-spacing: -3px;
+      font-weight: 900;
+      margin-bottom: 22px;
+    }
+
+    .grad {
+      background: linear-gradient(135deg, #00e5ff, #00ff9d, #9b6bff);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .lead {
+      color: rgba(255,255,255,.72);
+      font-size: 1.12rem;
+      line-height: 1.75;
+      max-width: 650px;
+    }
+
+    .btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .btn {
+      padding: 15px 22px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.13);
+      font-weight: 900;
+      transition: .25s;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      background: rgba(255,255,255,.14);
+    }
+
+    .primary {
+      background: linear-gradient(135deg, #00e5ff, #00ff9d);
+      color: #031016;
+      box-shadow: 0 0 35px rgba(0,229,255,.35);
+    }
+
+    .whats {
+      background: rgba(37,211,102,.15);
+      border-color: rgba(37,211,102,.35);
+      color: #8dffb5;
+    }
+
+    .phone-mockup {
+      width: min(380px, 100%);
+      margin: 0 auto;
+      padding: 16px;
+      border-radius: 42px;
+      background: linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.05));
+      border: 1px solid rgba(255,255,255,.18);
+      box-shadow: 0 40px 100px rgba(0,0,0,.42), 0 0 60px rgba(0,229,255,.12);
+      position: relative;
+    }
+
+    .phone-screen {
+      min-height: 560px;
+      border-radius: 32px;
+      background: radial-gradient(circle at top, rgba(0,229,255,.18), transparent 35%), #080d1d;
+      border: 1px solid rgba(255,255,255,.12);
+      padding: 24px;
+      overflow: hidden;
+    }
+
+    .phone-top {
+      width: 90px;
+      height: 6px;
+      background: rgba(255,255,255,.22);
+      border-radius: 999px;
+      margin: 0 auto 28px;
+    }
+
+    .app-card {
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 24px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .app-card strong {
+      font-size: 1.4rem;
+      color: #8dffcd;
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .mini-grid div {
+      padding: 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.08);
+      text-align: center;
+      font-weight: 900;
+      color: rgba(255,255,255,.82);
+    }
+
+    section {
+      width: min(1180px, 92%);
+      margin: 80px auto;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .section-title h2 {
+      font-size: clamp(2.3rem, 5vw, 4.4rem);
+      letter-spacing: -2px;
+      margin-bottom: 12px;
+    }
+
+    .section-title p {
+      color: rgba(255,255,255,.65);
+      font-size: 1.05rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .card,
+    .dashboard {
+      background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(255,255,255,.045));
+      border: 1px solid rgba(255,255,255,.13);
+      border-radius: 34px;
+      backdrop-filter: blur(20px);
+      box-shadow: 0 30px 90px rgba(0,0,0,.35);
+    }
+
+    .card {
+      padding: 28px;
+      min-height: 245px;
+      transition: .25s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(0,229,255,.35);
+      box-shadow: 0 30px 90px rgba(0,229,255,.12);
+    }
+
+    .icon {
+      width: 62px;
+      height: 62px;
+      border-radius: 22px;
+      display: grid;
+      place-items: center;
+      background: rgba(0,229,255,.12);
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+
+    .card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 12px;
+    }
+
+    .card p {
+      color: rgba(255,255,255,.66);
+      line-height: 1.65;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 42px;
+      align-items: center;
+    }
+
+    .dashboard {
+      padding: 28px;
+      min-height: 430px;
+      overflow: hidden;
+    }
+
+    .dash-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .dash-head h2 {
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+    }
+
+    .online {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(0,255,157,.13);
+      color: #8dffcd;
+      border: 1px solid rgba(0,255,157,.28);
+      font-size: .75rem;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .chart {
+      height: 210px;
+      display: flex;
+      align-items: end;
+      gap: 14px;
+      margin: 45px 0 28px;
+    }
+
+    .bar {
+      flex: 1;
+      border-radius: 18px 18px 8px 8px;
+      background: linear-gradient(to top, #00e5ff, #00ff9d);
+      box-shadow: 0 0 25px rgba(0,229,255,.25);
+      animation: pulse 2.6s infinite ease-in-out;
+    }
+
+    .bar:nth-child(1) { height: 40%; }
+    .bar:nth-child(2) { height: 68%; }
+    .bar:nth-child(3) { height: 48%; }
+    .bar:nth-child(4) { height: 86%; }
+    .bar:nth-child(5) { height: 60%; }
+    .bar:nth-child(6) { height: 96%; }
+    .bar:nth-child(7) { height: 73%; }
+
+    @keyframes pulse {
+      50% {
+        opacity: .7;
+        transform: scaleY(.94);
+      }
+    }
+
+    .dash-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .dash-stats div {
+      padding: 16px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.1);
+    }
+
+    .dash-stats strong {
+      font-size: 1.45rem;
+      color: #8dffcd;
+    }
+
+    .dash-stats p {
+      margin-top: 4px;
+      color: rgba(255,255,255,.62);
+      font-weight: 700;
+    }
+
+    .cta {
+      text-align: center;
+      padding: 48px;
+      border-radius: 36px;
+      background: linear-gradient(135deg, rgba(0,229,255,.14), rgba(0,255,157,.1), rgba(155,107,255,.12));
+      border: 1px solid rgba(255,255,255,.13);
+    }
+
+    .whats-float {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #25d366, #00ff9d);
+      color: #03130a;
+      display: grid;
+      place-items: center;
+      font-size: 1.8rem;
+      font-weight: 900;
+      z-index: 100;
+      box-shadow: 0 0 35px rgba(37,211,102,.5);
+    }
+
+    .footer {
+      width: min(1180px, 92%);
+      margin: 70px auto 30px;
+      padding: 32px;
+      border-top: 1px solid rgba(255,255,255,.12);
+      color: rgba(255,255,255,.65);
+      text-align: center;
+    }
+
+    .footer .brand {
+      justify-content: center;
+      margin-bottom: 15px;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      animation: reveal .8s forwards;
+    }
+
+    @keyframes reveal {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 980px) {
+      .nav-links {
+        display: none;
+      }
+
+      .menu-btn {
+        display: block;
+      }
+
+      .page-hero,
+      .split {
+        grid-template-columns: 1fr;
+      }
+
+      .page-hero {
+        margin-top: 55px;
+      }
+
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      h1 {
+        letter-spacing: -2px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .navbar {
+        width: 94%;
+        border-radius: 18px;
+      }
+
+      .brand span {
+        font-size: .95rem;
+      }
+
+      .brand img {
+        width: 40px;
+        height: 40px;
+      }
+
+      .page-hero {
+        width: 90%;
+        margin-top: 45px;
+        min-height: auto;
+      }
+
+      h1 {
+        font-size: 2.75rem;
+        letter-spacing: -1.5px;
+      }
+
+      .lead {
+        font-size: 1rem;
+      }
+
+      .btns {
+        flex-direction: column;
+      }
+
+      .btn {
+        width: 100%;
+        text-align: center;
+      }
+
+      .phone-screen {
+        min-height: 470px;
+        padding: 20px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        min-height: auto;
+      }
+
+      section {
+        width: 90%;
+        margin: 60px auto;
+      }
+
+      .section-title {
+        text-align: left;
+      }
+
+      .dash-head {
+        flex-direction: column;
+      }
+
+      .chart {
+        height: 180px;
+        gap: 9px;
+      }
+
+      .dash-stats {
+        grid-template-columns: 1fr;
+      }
+
+      .cta {
+        padding: 32px 22px;
+      }
+
+      .whats-float {
+        width: 56px;
+        height: 56px;
+        right: 16px;
+        bottom: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="grid-bg"></div>
+  <div class="glow one"></div>
+  <div class="glow two"></div>
+  <div class="glow three"></div>
+
+  <header class="navbar">
+    <a class="brand" href="index.html">
+      <img src="logo-avtech.jpeg" alt="Logo AV Tech">
+      <span>AV TECH</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="sobre.html">Sobre</a>
+      <a href="servicos.html">Serviços</a>
+      <a href="ia.html">IA</a>
+      <a href="sistemas.html">Sistemas</a>
+      <a class="active" href="aplicativos.html">Apps</a>
+      <a href="treinamentos.html">Treinamentos</a>
+      <a href="portfolio.html">Portfólio</a>
+      <a href="diagnostico.html">Diagnóstico</a>
+      <a href="contato.html">Contato</a>
+      <a class="nav-cta" href="https://wa.me/556193985621" target="_blank">WhatsApp</a>
+    </nav>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html">Home</a>
+    <a href="sobre.html">Sobre</a>
+    <a href="servicos.html">Serviços</a>
+    <a href="ia.html">IA</a>
+    <a href="sistemas.html">Sistemas</a>
+    <a href="aplicativos.html">Apps</a>
+    <a href="treinamentos.html">Treinamentos</a>
+    <a href="portfolio.html">Portfólio</a>
+    <a href="diagnostico.html">Diagnóstico</a>
+    <a href="contato.html">Contato</a>
+    <a href="https://wa.me/556193985621" target="_blank">Falar no WhatsApp</a>
+  </div>
+
+  <main class="page-hero">
+    <div class="reveal">
+      <img class="logo-hero" src="logo-avtech.jpeg" alt="Logo AV Tech">
+
+      <div class="badge">Aplicativos Mobile</div>
+
+      <h1>
+        Aplicativos modernos para
+        <span class="grad">empresas digitais</span>
+      </h1>
+
+      <p class="lead">
+        Desenvolvemos aplicativos para Android, iPhone e Web App com design profissional, telas intuitivas, painel administrativo, notificações, banco em nuvem e integração com WhatsApp.
+      </p>
+
+      <div class="btns">
+        <a class="btn primary" href="diagnostico.html">Solicitar diagnóstico 🚀</a>
+        <a class="btn whats" href="https://wa.me/556193985621" target="_blank">Falar no WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="phone-mockup reveal">
+      <div class="phone-screen">
+        <div class="phone-top"></div>
+
+        <div class="app-card">
+          <p class="lead" style="font-size:.9rem">App empresarial</p>
+          <strong>Dashboard Mobile</strong>
+        </div>
+
+        <div class="mini-grid">
+          <div>Clientes</div>
+          <div>Vendas</div>
+          <div>Agenda</div>
+          <div>Relatórios</div>
+        </div>
+
+        <div class="app-card" style="margin-top:18px">
+          <p class="lead" style="font-size:.95rem">
+            Notificações, login, banco em nuvem e painel completo para gerenciar tudo.
+          </p>
+        </div>
+
+        <div class="app-card">
+          <strong>98%</strong>
+          <p class="lead" style="font-size:.9rem">Experiência otimizada</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <section>
+    <div class="section-title reveal">
+      <h2>O que seu app pode ter?</h2>
+      <p>Funcionalidades modernas para deixar sua empresa mais organizada e profissional.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card reveal">
+        <div class="icon">📱</div>
+        <h3>Android, iOS e Web App</h3>
+        <p>Aplicativos responsivos, bonitos e preparados para funcionar em celulares, tablets e navegador.</p>
+      </div>
+
+      <div class="card reveal">
+        <div class="icon">🔐</div>
+        <h3>Login e cadastro</h3>
+        <p>Acesso seguro para clientes, colaboradores, alunos, administradores ou usuários do sistema.</p>
+      </div>
+
+      <div class="card reveal">
+        <div class="icon">🔔</div>
+        <h3>Notificações</h3>
+        <p>Envio de avisos, lembretes, alertas e mensagens importantes direto no aplicativo.</p>
+      </div>
+
+      <div class="card reveal">
+        <div class="icon">☁️</div>
+        <h3>Banco em nuvem</h3>
+        <p>Dados salvos com segurança para acesso em vários dispositivos e atualização em tempo real.</p>
+      </div>
+
+      <div class="card reveal">
+        <div class="icon">📊</div>
+        <h3>Painel administrativo</h3>
+        <p>Controle usuários, pedidos, conteúdos, notificações, pagamentos, relatórios e permissões.</p>
+      </div>
+
+      <div class="card reveal">
+        <div class="icon">🤖</div>
+        <h3>Inteligência Artificial</h3>
+        <p>Assistente virtual, atendimento automático, análise de dados e respostas inteligentes para clientes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="split">
+    <div class="reveal">
+      <div class="badge">Experiência premium</div>
+
+      <h1 style="font-size:clamp(2.5rem,5vw,4.5rem)">
+        Um app bonito, funcional e com cara de
+        <span class="grad">empresa grande</span>
+      </h1>
+
+      <p class="lead">
+        A AV Tech cria aplicativos com visual moderno, boa usabilidade e estrutura pensada para crescimento. Ideal para empresas, prestadores de serviço, escolas, lojas, sistemas internos e projetos digitais.
+      </p>
+
+      <div class="btns">
+        <a class="btn primary" href="contato.html">Pedir orçamento</a>
+      </div>
+    </div>
+
+    <div class="dashboard reveal">
+      <div class="dash-head">
+        <div>
+          <h2>App Performance</h2>
+          <p class="lead" style="font-size:1rem">Métricas em tempo real</p>
+        </div>
+        <span class="online">● ONLINE</span>
+      </div>
+
+      <div class="chart">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+      </div>
+
+      <div class="dash-stats">
+        <div>
+          <strong>+150</strong>
+          <p>Projetos</p>
+        </div>
+        <div>
+          <strong>98%</strong>
+          <p>Sucesso</p>
+        </div>
+        <div>
+          <strong>24/7</strong>
+          <p>Suporte</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="cta reveal">
+      <div class="badge">Comece agora</div>
+
+      <h1 style="font-size:clamp(2.3rem,5vw,4.5rem)">
+        Quer transformar sua ideia em aplicativo?
+      </h1>
+
+      <p class="lead" style="margin:0 auto">
+        Fale com a AV Tech e receba uma proposta personalizada para o seu projeto.
+      </p>
+
+      <div class="btns" style="justify-content:center">
+        <a class="btn primary" href="https://wa.me/556193985621" target="_blank">Chamar no WhatsApp</a>
+        <a class="btn" href="diagnostico.html">Fazer diagnóstico</a>
+      </div>
+    </div>
+  </section>
+
+  <a class="whats-float" href="https://wa.me/556193985621" target="_blank">☘</a>
+
+  <footer class="footer">
+    <div class="brand">
+      <img src="logo-avtech.jpeg" alt="AV Tech">
+      <span>AV TECH</span>
+    </div>
+
+    <p>© 2026 AV Tech — Soluções inteligentes, resultados reais.</p>
+    <p>avtech.emp@gmail.com • (61) 9398-5621</p>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("mobileMenu").classList.toggle("open");
+    }
+
+    document.querySelectorAll(".mobile-menu a").forEach(link => {
+      link.addEventListener("click", () => {
+        document.getElementById("mobileMenu").classList.remove("open");
+      });
+    });
+  </script>
+
+</body>
+</html>
